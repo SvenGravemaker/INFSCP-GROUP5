@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 
+<<<<<<< Updated upstream
 from entity.item import Item
 from entity.item_group import ItemGroup
 from entity.item_line import ItemLine
@@ -35,6 +36,23 @@ from service.item_group_service import ItemGroupService
 from service.item_line_service import ItemLineService
 from service.item_service import ItemService
 from service.item_type_service import ItemTypeService
+=======
+from entity.base import Base
+from entity.order import Order
+from entity.order_item import OrderItem
+from entity.warehouse import Warehouse
+from exceptions.exception_handlers import register_exception_handlers
+from repository.interface.order_repository_interface import OrderRepositoryInterface
+from repository.interface.warehouse_repository_interface import WarehouseRepositoryInterface
+from repository.order_repository import OrderRepository
+from repository.warehouse_repository import WarehouseRepository
+from routes.abstract_route import AbstractRoute
+from routes.order_routes import OrderRoutes
+from routes.warehouse_routes import WarehouseRoutes
+from service.interface.order_service_interface import OrderServiceInterface
+from service.interface.warehouse_service_interface import WarehouseServiceInterface
+from service.order_service import OrderService
+>>>>>>> Stashed changes
 from service.warehouse_service import WarehouseService
 
 # reads the variables from the .env file in the root of the project
@@ -55,6 +73,7 @@ item_repository: ItemRepositoryInterface = ItemRepository(engine, Item)
 
 warehouse_repository: WarehouseRepositoryInterface = WarehouseRepository(engine)
 warehouse_service: WarehouseServiceInterface = WarehouseService(warehouse_repository)
+<<<<<<< Updated upstream
 item_type_service: ItemTypeServiceInterface = ItemTypeService(item_type_repository)
 item_group_service: ItemGroupServiceInterface = ItemGroupService(item_group_repository)
 item_line_service: ItemLineServiceInterface = ItemLineService(item_line_repository)
@@ -66,6 +85,14 @@ routes: list[AbstractRoute] = [
     ItemGroupRoutes(item_group_service),
     ItemLineRoutes(item_line_service),
     ItemRoutes(item_service),
+=======
+order_repository: OrderRepositoryInterface = OrderRepository(engine)
+order_service: OrderServiceInterface = OrderService(order_repository)
+
+routes: list[AbstractRoute] = [
+    WarehouseRoutes(warehouse_service),
+    OrderRoutes(order_service),
+>>>>>>> Stashed changes
 ]
 
 app = FastAPI()
